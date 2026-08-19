@@ -17,8 +17,13 @@ try {
   })
   const parsed = JSON.parse(raw)
   published = Array.isArray(parsed) ? parsed : [parsed]
-} catch {
-  // The package does not exist yet; this is the first publish.
+} catch (error) {
+  // Only "no such package" means this is the first publish. Any other
+  // failure — network, auth, a malformed response — must not masquerade as
+  // one, or it would allocate an already-taken version.
+  if (!String(error.stderr ?? '').includes('E404')) {
+    throw error
+  }
 }
 
 const today = new RegExp(`^1\\.${date}\\.(\\d+)$`)

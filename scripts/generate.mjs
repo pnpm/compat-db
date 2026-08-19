@@ -27,8 +27,21 @@ import { fileURLToPath } from 'node:url'
 import { npmTopDownloads } from 'npm-high-impact'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const topN = Number(process.env.TOP_N ?? 500)
-const batchSize = Number(process.env.BATCH_SIZE ?? 40)
+
+// A zero or NaN batch size would loop forever or silently skip the top half
+// of the scan, so the knobs are validated rather than coerced. TOP_N=0 is
+// legitimate: it scans only the stacks.
+function intKnob(value, fallback, min, label) {
+  if (value === undefined || value === '') return fallback
+  const parsed = Number(value)
+  if (!Number.isInteger(parsed) || parsed < min) {
+    throw new Error(`${label} must be an integer of at least ${min}, got ${JSON.stringify(value)}`)
+  }
+  return parsed
+}
+
+const topN = intKnob(process.env.TOP_N, 500, 0, 'TOP_N')
+const batchSize = intKnob(process.env.BATCH_SIZE, 40, 1, 'BATCH_SIZE')
 const workDir = path.resolve(root, process.env.WORK_DIR ?? '.work')
 
 function xrayBin() {
@@ -118,6 +131,15 @@ function mergeReport(byPackage, report) {
     const existing = seen.findings.find((f) => f.dependency === finding.dependency)
     if (existing === undefined) {
       seen.findings.push(finding)
+    } else {
+      // The same rules build-db applies across versions, so nothing is lost
+      // before it gets there: the stronger severity wins, origins widen.
+      if (finding.severity === 'devDependency') {
+        existing.severity = 'devDependency'
+      }
+      if (existing.origin !== finding.origin) {
+        existing.origin = 'both'
+      }
     }
   }
 }

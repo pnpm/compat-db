@@ -44,7 +44,16 @@ test('a dependency the author declared anywhere is left alone', () => {
   assert.equal(pkg.peerDependenciesMeta?.['missing-types'], undefined)
 })
 
-test('the shipped hook applies the shipped database without throwing', () => {
-  const pkg = hooks.readPackage({ name: 'not-in-any-database', version: '0.0.0' })
-  assert.equal(pkg.name, 'not-in-any-database')
+test('the shipped hook applies the shipped database', () => {
+  const untouched = hooks.readPackage({ name: 'not-in-any-database', version: '0.0.0' })
+  assert.equal(untouched.peerDependencies, undefined)
+
+  // Whatever the database holds today — its content turns over daily, so the
+  // test picks an entry rather than naming one.
+  const shipped = require('../db.json').extensions
+  for (const [name, ext] of Object.entries(shipped)) {
+    const pkg = hooks.readPackage({ name, version: '0.0.0' })
+    assert.deepEqual(pkg.peerDependencies, ext.peerDependencies, name)
+    assert.deepEqual(pkg.peerDependenciesMeta, ext.peerDependenciesMeta, name)
+  }
 })

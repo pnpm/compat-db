@@ -32,8 +32,11 @@ pnpmfile:
 ```
 
 The hook adds each entry's optional peers to the matching manifests during
-resolution. A dependency the package's author declared anywhere themselves is
-never touched — the database only fills silence, it never overrules.
+resolution. A dependency the package's author declared themselves — in
+`dependencies`, `optionalDependencies` or `peerDependencies` — is never
+touched: the database only fills silence, it never overrules. (A
+`devDependencies` entry does not count as declared; it is not installed for
+consumers, which is exactly the gap being repaired.)
 
 Config dependencies are pinned to an exact version with an integrity hash, so
 the database updates when you choose to update it, not when we publish. The
@@ -98,8 +101,9 @@ nothing. Knobs, all environment variables:
 
 Published versions are `1.<yyyymmdd>.<n>`: the major is the database format
 version, the rest says how fresh the data is. A data package has no API to
-promise compatibility for. Publishing happens automatically when a merged PR
-changes `db.json`.
+promise compatibility for. Publishing happens automatically when a merge to
+`main` changes `db.json`, `pnpmfile.cjs` or `package.json`, and can be
+dispatched by hand.
 
 ## License
 

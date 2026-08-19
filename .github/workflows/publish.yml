@@ -17,6 +17,12 @@ on:
 permissions:
   contents: read
 
+# The version is allocated by reading the registry, so two overlapping runs
+# would allocate the same one and the loser would fail. Publishes queue.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     name: Publish to npm
@@ -46,5 +52,10 @@ jobs:
         # Trusted publishing cannot be configured for a package that does not
         # exist yet, so the first release needs the token.
         NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    # The input reaches the shell through the environment, never through
+    # template expansion — expanded text would run as code in a job that holds
+    # the npm token.
     - name: Publish
-      run: pnpm publish --access public --provenance --no-git-checks --tag "${{ inputs.tag || 'latest' }}"
+      env:
+        DIST_TAG: ${{ inputs.tag || 'latest' }}
+      run: pnpm publish --access public --provenance --no-git-checks --tag "$DIST_TAG"

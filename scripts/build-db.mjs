@@ -42,7 +42,10 @@ const after = pairSet(extensions)
 const added = [...after].filter((pair) => !before.has(pair))
 const removed = [...before].filter((pair) => !after.has(pair))
 
-if (before.size >= 10 && removed.length * 10 > before.size * 3 && !process.env.ALLOW_MASS_REMOVAL) {
+// Removing one or two pairs is normal churn at any size; beyond that, losing
+// more than 30% of the database in one run means the scan broke, and the rule
+// holds even while the database is small enough that 30% is a handful.
+if (removed.length >= 3 && removed.length * 10 > before.size * 3 && !process.env.ALLOW_MASS_REMOVAL) {
   console.error(
     `This run removes ${removed.length} of ${before.size} pairs — that is a broken scan, not a healed ecosystem. Set ALLOW_MASS_REMOVAL=1 if it truly is one.`,
   )
