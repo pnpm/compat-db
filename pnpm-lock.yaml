@@ -1,0 +1,22 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      npm-high-impact:
+        specifier: ^1.13.0
+        version: 1.13.0
+
+packages:
+
+  npm-high-impact@1.13.0:
+    resolution: {integrity: sha512-Dngjb2fyZfj4/7aZ+9kGGGK/IWnBhb45nzHX1ECxi26vXixkKzdixCB81XTwQzyAwc4d39VbcTL+rlS+d7VETA==}
+
+snapshots:
+
+  npm-high-impact@1.13.0: {}

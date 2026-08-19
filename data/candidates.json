@@ -1,0 +1,7 @@
+{
+  "undici-types": {
+    "@types/node": {
+      "origin": "types"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "next": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/node": "latest"
+  },
+  "vite-react": {
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "typescript": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest"
+  },
+  "nuxt": {
+    "nuxt": "latest",
+    "vue": "latest",
+    "vue-router": "latest"
+  },
+  "sveltekit": {
+    "@sveltejs/kit": "latest",
+    "@sveltejs/adapter-auto": "latest",
+    "svelte": "latest",
+    "vite": "latest",
+    "typescript": "latest"
+  },
+  "angular": {
+    "@angular/core": "latest",
+    "@angular/common": "latest",
+    "@angular/compiler": "latest",
+    "@angular/platform-browser": "latest",
+    "@angular/router": "latest",
+    "@angular/forms": "latest",
+    "rxjs": "latest",
+    "zone.js": "latest",
+    "typescript": "latest"
+  },
+  "astro": {
+    "astro": "latest",
+    "typescript": "latest"
+  },
+  "react-router": {
+    "react-router": "latest",
+    "@react-router/node": "latest",
+    "@react-router/serve": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "nest": {
+    "@nestjs/common": "latest",
+    "@nestjs/core": "latest",
+    "@nestjs/platform-express": "latest",
+    "@nestjs/testing": "latest",
+    "reflect-metadata": "latest",
+    "rxjs": "latest",
+    "typescript": "latest"
+  },
+  "express-prisma": {
+    "express": "latest",
+    "@types/express": "latest",
+    "prisma": "latest",
+    "@prisma/client": "latest",
+    "zod": "latest",
+    "typescript": "latest"
+  },
+  "trpc": {
+    "@trpc/server": "latest",
+    "@trpc/client": "latest",
+    "zod": "latest",
+    "typescript": "latest"
+  },
+  "expo": {
+    "expo": "latest",
+    "react": "latest",
+    "react-native": "latest"
+  },
+  "graphql": {
+    "graphql": "latest",
+    "@apollo/server": "latest",
+    "@apollo/client": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "aws": {
+    "@aws-sdk/client-s3": "latest",
+    "@aws-sdk/client-dynamodb": "latest",
+    "@aws-sdk/lib-dynamodb": "latest",
+    "aws-cdk-lib": "latest",
+    "constructs": "latest"
+  },
+  "testing": {
+    "vitest": "latest",
+    "jest": "latest",
+    "@types/jest": "latest",
+    "ts-jest": "latest",
+    "@playwright/test": "latest",
+    "cypress": "latest",
+    "mocha": "latest",
+    "chai": "latest"
+  },
+  "tooling": {
+    "eslint": "latest",
+    "typescript-eslint": "latest",
+    "prettier": "latest",
+    "webpack": "latest",
+    "rollup": "latest",
+    "esbuild": "latest",
+    "tsup": "latest"
+  },
+  "tailwind": {
+    "tailwindcss": "latest",
+    "postcss": "latest",
+    "autoprefixer": "latest"
+  }
+}

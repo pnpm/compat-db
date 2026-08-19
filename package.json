@@ -1,0 +1,28 @@
+{
+  "name": "@pnpm/compat-db",
+  "version": "0.0.0",
+  "description": "A generated database of packageExtensions that repair popular npm packages whose shipped files depend on packages they never declared",
+  "license": "MIT",
+  "homepage": "https://github.com/pnpm/compat-db",
+  "bugs": "https://github.com/pnpm/compat-db/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pnpm/compat-db.git"
+  },
+  "files": [
+    "db.json",
+    "pnpmfile.cjs"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build-db": "node scripts/build-db.mjs",
+    "update": "node scripts/generate.mjs && node scripts/build-db.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "npm-high-impact": "^1.13.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
