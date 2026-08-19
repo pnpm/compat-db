@@ -1,0 +1,68 @@
+name: Update the database
+
+on:
+  schedule:
+    # 03:17 UTC, off the top of the hour where cron load makes GitHub drop runs.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      topN:
+        description: How many top-download packages to scan
+        default: '500'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  # @pnpm/xray is not on the registry yet, so the scanner is built from source
+  # at a pinned commit. Once it is published, replace the build steps with a
+  # devDependency on @pnpm/xray and drop XRAY_BIN below.
+  XRAY_REF: d83e1845e8e859e4c911e19397f9282538c97952
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+    - name: Checkout Commit
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # The update branch is pushed with the workflow's own token.
+        persist-credentials: true
+    - name: Checkout xray
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: pnpm/xray
+        ref: ${{ env.XRAY_REF }}
+        path: .xray-src
+        persist-credentials: false
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      with:
+        workspaces: .xray-src
+    - name: Build xray
+      run: cargo build --locked --release
+      working-directory: .xray-src
+    - name: Install pnpm
+      uses: pnpm/setup@84cb39b217b10273981911c288cd62326dc7c6d2 # v2.0.2
+      with:
+        version: 11
+        runtime: node@24
+        install: false
+    - run: pnpm install
+    - name: Generate findings
+      env:
+        TOP_N: ${{ inputs.topN || '500' }}
+        XRAY_BIN: ${{ github.workspace }}/.xray-src/target/release/xray
+      run: node scripts/generate.mjs
+    - name: Build the database
+      run: node scripts/build-db.mjs
+    - name: Open or refresh the update PR
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: bash scripts/open-update-pr.sh

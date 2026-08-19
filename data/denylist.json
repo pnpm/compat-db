@@ -1,0 +1,23 @@
+{
+  "*": [
+    "ava",
+    "benchmark",
+    "c8",
+    "chai",
+    "jasmine",
+    "jest",
+    "karma",
+    "mocha",
+    "neostandard",
+    "nyc",
+    "sinon",
+    "standard",
+    "tape",
+    "tinybench",
+    "tsd",
+    "vitest",
+    "xo"
+  ],
+  "events": "*",
+  "fast-uri": "*"
+}

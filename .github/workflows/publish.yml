@@ -1,0 +1,61 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - db.json
+      - pnpmfile.cjs
+      - package.json
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: npm dist-tag to publish under
+        default: latest
+        required: false
+
+permissions:
+  contents: read
+
+# The version is allocated by reading the registry, so two overlapping runs
+# would allocate the same one and the loser would fail. Publishes queue.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - name: Checkout Commit
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Install pnpm
+      uses: pnpm/setup@84cb39b217b10273981911c288cd62326dc7c6d2 # v2.0.2
+      with:
+        version: 11
+        runtime: node@24
+        install: false
+    # The version is stamped at publish time, never committed: `1.<date>.<n>`,
+    # where the major is the database format version and the rest says how
+    # fresh the data is.
+    - name: Set the version
+      run: npm pkg set version="$(node scripts/next-version.mjs)"
+    - name: Authenticate with the registry
+      run: printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > ~/.npmrc
+      env:
+        # Trusted publishing cannot be configured for a package that does not
+        # exist yet, so the first release needs the token.
+        NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    # The input reaches the shell through the environment, never through
+    # template expansion — expanded text would run as code in a job that holds
+    # the npm token.
+    - name: Publish
+      env:
+        DIST_TAG: ${{ inputs.tag || 'latest' }}
+      run: pnpm publish --access public --provenance --no-git-checks --tag "$DIST_TAG"

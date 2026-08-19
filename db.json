@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "extensions": {
+    "ajv": {
+      "peerDependencies": {
+        "re2": "*"
+      },
+      "peerDependenciesMeta": {
+        "re2": {
+          "optional": true
+        }
+      }
+    },
+    "debug": {
+      "peerDependencies": {
+        "supports-color": "*"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "fdir": {
+      "peerDependencies": {
+        "@types/node": "*"
+      },
+      "peerDependenciesMeta": {
+        "@types/node": {
+          "optional": true
+        }
+      }
+    }
+  }
+}
